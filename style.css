@@ -1,0 +1,268 @@
+@font-face {
+	font-family: 'Brittany';
+	src: url('assets/fonts/fs_cursive/BrittanySignatureRegular.woff2')
+		format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* fonts */
+	--fs-heading: 'Roboto Slab', serif;
+	--fs-body: 'Inter', sans-serif;
+	--fs-cursive: 'Brittany', serif;
+	--fs-fallback:
+		system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+	/* backgrounds */
+	--bg-1: #8179ce;
+	--bg-2: #b194cb;
+	--bg-3: #b56e9f;
+	--bg-4: #5e386d;
+	--bg-5: #322944;
+
+	/* texts */
+	--tc-heading: #322944;
+	--tc-body: #5e386d;
+	--tc-muted: #b194cb;
+	--tc-error: #ff000081;
+	--tc-success: #8179ce;
+
+	/* borders */
+	--bc-main: #322944;
+	--bc-muted: #b194cb;
+	--bc-error: #ff000081;
+	--bc-success: #8179ce;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	height: 100%;
+}
+
+body {
+	font-family: var(--fs-body, --fs-fallback);
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--fs-heading, --fs-fallback);
+	color: var(--tc-heading);
+}
+
+p {
+	color: var(--tc-body);
+	letter-spacing: 0.5px;
+}
+
+main {
+	flex: 1 0 300vh;
+	background-color: #ffffff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='199' viewBox='0 0 100 199'%3E%3Cg fill='%239fa0db' fill-opacity='0.15'%3E%3Cpath d='M0 199V0h1v1.99L100 199h-1.12L1 4.22V199H0zM100 2h-.12l-1-2H100v2z'%3E%3C/path%3E%3C/g%3E%3C/svg%3E");
+}
+
+ul {
+	list-style-type: none;
+}
+
+a {
+	text-decoration: none;
+	color: var(--tc-body);
+	border-bottom: 1px solid transparent;
+	transition:
+		opacity 0.3s ease,
+		border-bottom-color 0.3s ease;
+}
+
+.navbar a:hover:not(.active-tab, .name-signature) {
+	opacity: 0.7;
+}
+
+input,
+textarea,
+select,
+button {
+	font: inherit;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+header,
+section {
+	border-bottom: 1px solid #32294433;
+}
+
+section {
+	padding: 2.5rem 1rem;
+}
+
+/* utilities */
+.wrapper {
+	max-width: 1300px;
+	margin: 0 auto;
+}
+
+.active-tab {
+	border-bottom-color: var(--tc-heading);
+}
+
+/* header styles */
+header {
+	padding: 1rem;
+	background-color: #fff;
+}
+
+.navbar {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.name-signature h2 {
+	/* font-size: 1.8rem; */
+	font-family: var(--fs-cursive);
+	text-wrap: nowrap;
+}
+
+.navbar-links {
+	display: none;
+}
+
+.profile-image {
+	border: 2px solid var(--bg-1);
+	border-radius: 50%;
+	padding: 0.5rem;
+	max-width: 75%;
+	margin: 0 auto;
+}
+
+.profile-image img {
+	aspect-ratio: 1/1;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.text-content {
+	display: grid;
+	row-gap: 0.5rem;
+}
+
+.text-content p {
+	max-width: min(100%, 65ch);
+	text-align: justify;
+}
+
+.socials {
+	display: flex;
+	gap: 1rem;
+}
+
+.social-icon {
+	background-color: #fff;
+	border: 1px solid var(--bg-4);
+	border-radius: 50%;
+	width: 35px;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+}
+
+.social-icon a {
+	color: var(--bg-4);
+	padding: 0.5rem;
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease;
+}
+
+.social-icon a:hover {
+	background-color: var(--bg-4);
+	color: #fff;
+}
+
+footer {
+	background-color: #322944;
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+	padding: 2rem 1rem;
+}
+
+.copyright {
+	color: #fff;
+	text-align: center;
+}
+
+/* MEDIA RULES */
+/* tablet styles */
+@media screen and (min-width: 640px) {
+}
+
+/* laptop styles */
+@media screen and (min-width: 769px) {
+	header {
+		padding: 1.5rem;
+		position: sticky;
+		top: 0;
+	}
+
+	.navbar {
+		justify-content: space-between;
+	}
+
+	.navbar-links {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.navbar-links a {
+		display: inline-block;
+		padding: 0.5rem;
+	}
+
+	header,
+	section,
+	footer {
+		padding-left: 2rem;
+		padding-right: 2rem;
+	}
+
+	.hero-section .wrapper {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 4rem;
+	}
+
+	.profile-image {
+		flex: 1;
+	}
+
+	.text-content {
+		flex: 2;
+	}
+}
